@@ -1,0 +1,12 @@
+# DVC 초기화 (최초 1회)
+dvc init
+
+# 데이터셋 파일 추적
+dvc add data/raw_joint_data.json
+
+# Git에 DVC 메타데이터 파일 커밋
+git add data/raw_joint_data.json.dvc data/.gitignore
+git commit -m "Add initial version of URSim joint data dataset"
+
+# 원격 저장소에 데이터셋 푸시
+dvc push

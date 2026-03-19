@@ -1,0 +1,27 @@
+# data/mock_program.txt
+# Robot Program Waypoints (Joint Positions in radians)
+# Format: point_name,j1,j2,j3,j4,j5,j6
+
+# Home position (Required)
+home,0.0,-1.57,1.57,-1.57,-1.57,0.0
+
+# Approach point for picking (Optional for optimization)
+approach_object,0.1,-1.4,1.6,-1.6,-1.5,0.1
+
+# Pick point (Required)
+pick_object,0.1,-1.3,1.7,-1.7,-1.5,0.1
+
+# Retract point after picking (Optional for optimization)
+retract_object,0.1,-1.4,1.6,-1.6,-1.5,0.1
+
+# Intermediate point during transfer (Optional for optimization)
+transfer_point,0.5,-1.2,1.2,-1.2,-1.2,0.5
+
+# Approach point for dropping (Optional for optimization)
+approach_dropoff,1.0,-1.0,1.0,-1.0,-1.0,0.0
+
+# Drop point (Required)
+drop_object,1.0,-0.9,1.1,-1.1,-1.0,0.0
+
+# Final retract point (Required)
+retract_dropoff,1.0,-1.0,1.0,-1.0,-1.0,0.0

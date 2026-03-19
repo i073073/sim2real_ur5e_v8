@@ -1,0 +1,35 @@
+sequenceDiagram
+    participant User as 사용자/GUI
+    participant Orchestrator as AI Orchestrator Agent
+    participant StateManager as State Manager Agent
+    participant Vision as Perception Agent (Vision)
+    participant Planner as Path Planning Agent
+    participant MotionControl as Motion Control Agent
+    participant PhysicalInterface as Physical Interface Node (RTDE Client)
+    participant UR5e as UR5e Robot
+
+    User->>Orchestrator: "빨간색 블록을 집어라" 명령 입력
+    Orchestrator->>StateManager: 임무 시작 알림 및 상태 요청
+    StateManager->>Orchestrator: 현재 로봇 상태 반환 (Idle)
+
+    Orchestrator->>Vision: 객체 인식 요청 (Service Call)
+    Vision->>Vision: 카메라 데이터 처리 및 객체 인식
+    Vision->>Orchestrator: 인식 결과 반환 (ObjectPoseMessage)
+
+    Orchestrator->>Planner: 경로 계획 요청 (목표: ObjectPoseMessage)
+    Planner->>Planner: 현재 로봇 상태(StateManager) 및 목표 위치 기반 경로 계산 (MoveIt! 2)
+    Planner->>Orchestrator: 계산된 경로 반환 (Joint Trajectory)
+
+    Orchestrator->>MotionControl: 경로 실행 명령 (Joint Trajectory)
+    MotionControl->>PhysicalInterface: 실시간 제어 명령 전송 (JointCommandMessage)
+    PhysicalInterface->>UR5e: RTDE 명령 전송 (Joint Position/Velocity)
+
+    loop Real-time Control Loop (125Hz)
+        UR5e->>PhysicalInterface: RTDE 상태 데이터 전송 (Current Joint State)
+        PhysicalInterface->>StateManager: 로봇 상태 업데이트 (Pub/Sub)
+        StateManager->>MotionControl: 현재 로봇 상태 피드백
+        MotionControl->>PhysicalInterface: 다음 제어 명령 전송 (JointCommandMessage)
+    end
+
+    MotionControl->>Orchestrator: 임무 완료 알림 (경로 실행 완료)
+    Orchestrator->>User: 임무 완료 보고

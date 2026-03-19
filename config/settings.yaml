@@ -1,0 +1,11 @@
+# config/settings.yaml
+# UR5e RTDE Communication Settings
+
+robot:
+  ip_address: "127.0.0.1" # URSim 또는 실제 로봇의 IP 주소
+  port: 30004 # RTDE 통신 포트 (일반적으로 30004)
+
+logging:
+  enabled: True
+  frequency_hz: 10 # 관절값 로깅 주기 (Hz)
+  file_path: "data/joint_log.csv" # 로깅 파일 경로
